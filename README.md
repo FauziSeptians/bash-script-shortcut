@@ -12,12 +12,13 @@ Shortcut ini dirancang agar intuitif dan mudah diingat:
 | :--- | :--- | :--- |
 | `gadd` | `git add .` | Stage semua perubahan file |
 | `gstatus` | `git status` | Cek status repo (file yang berubah/staged) |
+| `gbranch` | `git branch` | Lihat daftar semua branch |
 | `gcb <nama>` | `git checkout -b <nama>` | Buat branch baru dan langsung pindah |
 | `gco <nama>` | `git checkout <nama>` | Pindah ke branch yang sudah ada |
-| `gc "msg"` | `git commit -m "msg"` | Commit perubahan dengan pesan |
-| `gpush` | `git push origin <current>` | Push otomatis ke branch yang sedang aktif |
-| `gpull` | `git pull origin <current>` | Pull otomatis dari branch yang sedang aktif |
-| `gl` | `git log --oneline --graph` | Lihat riwayat commit secara visual (grafik) |
+| `gcommit "msg"` | `git commit -m "msg"` | Commit perubahan dengan pesan |
+| `gpush` | `git push origin $(git rev-parse --abbrev-ref HEAD)` | Push otomatis ke branch yang sedang aktif |
+| `gpull` | `git pull origin $(git rev-parse --abbrev-ref HEAD)` | Pull otomatis dari branch yang sedang aktif |
+| `gl` | `git log --oneline --graph --decorate` | Lihat riwayat commit secara visual (grafik) |
 
 ---
 
@@ -36,15 +37,29 @@ nano ~/.bash_aliases
 Salin dan tempel alias-alias berikut ke dalam file tersebut:
 
 ```bash
-# Git Aliases
+# .bash_aliases - Custom Git Shortcuts
+# Cara pakai: copy file ini ke home directory (~/)
+# Lalu pastikan .bashrc memanggil file ini.
+
+# Git Add & Status
 alias gadd='git add .'
 alias gstatus='git status'
+
+# Git Branching
+alias gbranch='git branch'
 alias gcb='git checkout -b'
 alias gco='git checkout'
-alias gc='git commit -m'
-alias gpush='git push origin $(git branch --show-current)'
-alias gpull='git pull origin $(git branch --show-current)'
-alias gl='git log --oneline --graph'
+
+# Git Commit
+alias gcommit='git commit -m'
+
+# Git Push & Pull
+# Menggunakan command dinamis agar otomatis push ke branch yang sedang aktif
+alias gpush='git push origin $(git rev-parse --abbrev-ref HEAD)'
+alias gpull='git pull origin $(git rev-parse --abbrev-ref HEAD)'
+
+# Git Log
+alias gl='git log --oneline --graph --decorate'
 ```
 
 Simpan file dengan menekan `Ctrl+O`, lalu keluar dengan `Ctrl+X`.
